@@ -124,7 +124,7 @@
       var c = {}, names = ['round 0', 'round 1', 'round 2', 'final'], X = [40, 300, 560, 820];
       X.forEach(function (x, i) { box(U, svg, x, 40, 220, 80, i < 2 ? 'box box--hi' : 'box'); U.text(svg, x + 110, 90, names[i], i < 2 ? 'lab lab--hi' : 'lab', { 'text-anchor': 'middle' }); });
       c.mask = U.g(svg);
-      U.el('rect', { x: 548, y: 28, width: 506, height: 104, rx: 6, 'class': 'zone', style: 'fill:#071A2B' }, c.mask);
+      U.el('rect', { x: 548, y: 28, width: 506, height: 104, rx: 6, 'class': 'zone', style: 'fill:#FFFFFF' }, c.mask);
       U.text(c.mask, 800, 90, 'not yet observed', 'lab lab--alert', { 'text-anchor': 'middle' });
       U.op(c.mask, 0);
       c.pr = U.g(svg);
@@ -145,7 +145,7 @@
       U.el('line', { x1: 524, y1: 300, x2: 1240, y2: 464, 'class': 'ln', 'marker-end': 'url(#arrow)' }, c.ex);
       U.op(c.ex, 0);
       c.wall = U.g(svg);
-      U.el('line', { x1: 20, y1: 425, x2: 900, y2: 425, stroke: '#E58C7E', 'stroke-width': 4, 'stroke-dasharray': '14 10' }, c.wall);
+      U.el('line', { x1: 20, y1: 425, x2: 900, y2: 425, stroke: '#B3261E', 'stroke-width': 4, 'stroke-dasharray': '14 10' }, c.wall);
       U.text(c.wall, 460, 455, 'no input path to the predictor', 'lab lab--alert', { 'text-anchor': 'middle' });
       U.op(c.wall, 0);
       c.bl = U.g(svg);

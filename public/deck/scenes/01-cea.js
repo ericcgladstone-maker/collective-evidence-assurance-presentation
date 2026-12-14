@@ -45,7 +45,7 @@
       c.j = hidden(U, U.text(svg, hub[0], hub[1] + 120, 'joint judgment', 'lab', { 'text-anchor': 'middle' }));
       c.j2 = hidden(U, U.text(svg, hub[0], hub[1] + 160, 'confident · wrong', 'lab lab--alert', { 'text-anchor': 'middle' }));
       c.cr = U.lines(svg, 1180, 640, ['Eric Gladstone', 'Behavioral and computational scientist', 'Independent research · November 2026'], 'cap', 40);
-      c.cr.firstChild.setAttribute('class', 'word--lg'); c.cr.firstChild.style.fill = '#F6FAFD';
+      c.cr.firstChild.setAttribute('class', 'word--lg'); c.cr.firstChild.style.fill = '#18152D';
       c.h1 = hidden(U, U.lines(svg, 1180, 100, ['human communication networks', 'correction improved fidelity and', 'created new mutated versions'], 'lab', 32));
       c.h2 = hidden(U, U.lines(svg, 1180, 220, ['language-model agent networks', 'assigned evidence · known answer', 'every message logged'], 'lab lab--hi', 32));
       return c;
@@ -148,14 +148,14 @@
       c.clip = U.el('rect', { x: X0 - 4, y: Y1 - 20, width: 0, height: Y0 - Y1 + 30 }, clip);
       function path(arr) { var n = arr.length, d = 'M' + c.sx(0) + ',' + c.sy(0); arr.forEach(function (v, i) { d += ' L' + c.sx(v).toFixed(1) + ',' + c.sy(i / n).toFixed(1) + ' L' + c.sx(v).toFixed(1) + ',' + c.sy((i + 1) / n).toFixed(1); }); return d + ' L' + c.sx(1) + ',' + c.sy(1); }
       var g = U.g(svg, null, { 'clip-path': 'url(#ecdf-clip)' });
-      U.el('path', { d: path(ECDF.evidence_only), fill: 'none', stroke: '#6FD8BE', 'stroke-width': 4 }, g);
-      U.el('path', { d: path(ECDF.conclusion_only), fill: 'none', stroke: '#D9A863', 'stroke-width': 4, 'stroke-dasharray': '14 9' }, g);
+      U.el('path', { d: path(ECDF.evidence_only), fill: 'none', stroke: '#4B3BB8', 'stroke-width': 4 }, g);
+      U.el('path', { d: path(ECDF.conclusion_only), fill: 'none', stroke: '#B26A00', 'stroke-width': 4, 'stroke-dasharray': '14 9' }, g);
       c.le = hidden(U, U.text(svg, c.sx(0.62), c.sy(0.05), 'evidence shared', 'lab lab--hi'));
       c.lc = hidden(U, U.text(svg, c.sx(0.06), c.sy(0.48), 'conclusions only', 'lab lab--warm'));
       c.n1 = hidden(U, U.text(svg, c.sx(0.5) - 16, c.sy(0.36) - 14, '36 of 100', 'word word--lg', { 'text-anchor': 'end' }));
-      c.d1 = hidden(U, U.el('circle', { cx: c.sx(0.5), cy: c.sy(0.36), r: 8, fill: '#D9A863' }, svg));
+      c.d1 = hidden(U, U.el('circle', { cx: c.sx(0.5), cy: c.sy(0.36), r: 8, fill: '#B26A00' }, svg));
       c.n2 = hidden(U, U.text(svg, c.sx(0.5) + 18, c.sy(0.10) - 14, '10 of 100', 'word word--lg'));
-      c.d2 = hidden(U, U.el('circle', { cx: c.sx(0.5), cy: c.sy(0.10), r: 8, fill: '#6FD8BE' }, svg));
+      c.d2 = hidden(U, U.el('circle', { cx: c.sx(0.5), cy: c.sy(0.10), r: 8, fill: '#4B3BB8' }, svg));
       c.w = hidden(U, U.text(svg, c.sx(0.25), c.sy(0.92), 'wrong side', 'lab', { 'text-anchor': 'middle' }));
       c.r = hidden(U, U.text(svg, c.sx(0.75), c.sy(0.92), 'right side', 'lab', { 'text-anchor': 'middle' }));
       c.X1 = X1; c.X0 = X0;
@@ -323,7 +323,7 @@
       U.text(c.ax, sx(1.2), 740, 'change in log-odds toward the true state', 'lab lab--t2', { 'text-anchor': 'middle' });
       U.text(c.ax, sx(-2), 740, 'away from truth', 'lab'); U.text(c.ax, sx(4.4), 740, 'toward truth', 'lab', { 'text-anchor': 'end' });
       U.op(c.ax, 0);
-      var rows = [['oracle update', 3.6, 140, '#D8F2FF'], ['message-conditioned update', 1.8, 300, '#6FD8BE'], ['observed update', -0.6, 460, '#D9A863']];
+      var rows = [['oracle update', 3.6, 140, '#2A2740'], ['message-conditioned update', 1.8, 300, '#4B3BB8'], ['observed update', -0.6, 460, '#B26A00']];
       c.rows = rows.map(function (r) {
         var g = U.g(svg);
         U.text(g, 0, r[2] + 9, r[0], 'word word--lg');
@@ -337,7 +337,7 @@
       U.op(c.b1, 0);
       c.b2 = U.g(svg);
       U.el('line', { x1: sx(1.8), y1: 320, x2: sx(1.8), y2: 510, 'class': 'rule', 'stroke-dasharray': '4 6' }, c.b2);
-      U.el('path', { d: 'M' + sx(-0.6) + ',490 L' + sx(-0.6) + ',510 L' + sx(1.8) + ',510 L' + sx(1.8) + ',490', 'class': 'rule', stroke: '#6FD8BE' }, c.b2);
+      U.el('path', { d: 'M' + sx(-0.6) + ',490 L' + sx(-0.6) + ',510 L' + sx(1.8) + ',510 L' + sx(1.8) + ',490', 'class': 'rule', stroke: '#4B3BB8' }, c.b2);
       U.text(c.b2, sx(0.6), 546, 'distortion = observed − message-conditioned', 'lab lab--hi', { 'text-anchor': 'middle' });
       U.text(c.b2, sx(0.6), 580, 'negative here: less toward truth than warranted', 'lab', { 'text-anchor': 'middle' });
       U.op(c.b2, 0);
@@ -438,7 +438,7 @@
       c.tl = U.g(svg);
       U.el('line', { x1: x0, y1: y, x2: x0 + W, y2: y, 'class': 'rule', 'stroke-width': 3 }, c.tl);
       [[0, 9, 'Phase I · months 1 to 9'], [9, 22, 'Phase II · months 10 to 22'], [22, 36, 'Phase III · months 23 to 36, if the gate passes']].forEach(function (p) { U.el('line', { x1: mx(p[0]), y1: y - 16, x2: mx(p[0]), y2: y + 16, 'class': 'rule' }, c.tl); U.text(c.tl, mx(p[0]) + 12, y + 50, p[2], 'lab'); });
-      U.el('circle', { cx: mx(22), cy: y, r: 12, fill: '#6FD8BE' }, c.tl); U.text(c.tl, mx(22), y - 30, 'month-22 gate', 'lab lab--hi', { 'text-anchor': 'middle' });
+      U.el('circle', { cx: mx(22), cy: y, r: 12, fill: '#4B3BB8' }, c.tl); U.text(c.tl, mx(22), y - 30, 'month-22 gate', 'lab lab--hi', { 'text-anchor': 'middle' });
       U.text(c.tl, x0, y + 100, 'illustrative $15 to $25 million · three or four performers · independent evaluation', 'lab lab--t2');
       U.op(c.tl, 0);
       return c;
