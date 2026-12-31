@@ -33,6 +33,7 @@
   var now = $('now'), pos = $('pos');
 
   var deck = null;          // the iframe's window once it has booted
+  var dead = false;         // the deck could not be reached
   var cur = 0;              // state the player believes is on screen
   var t = 0;                // seconds elapsed inside the current state
   var navSeen = 0;          // deck's own navigation counter (clicks/keys inside the deck)
@@ -169,7 +170,7 @@
   }
 
   function setPlaying(on) {
-    playing = on && !!deck;
+    playing = on && !dead;   // pressed before the deck is ready: remembered, and it starts when the deck does
     playBtn.textContent = playing ? '❚❚' : '▶';
     playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     playBtn.title = playing ? 'Pause' : 'Play';
@@ -291,15 +292,18 @@
     var w;
     try { w = frame.contentWindow; if (!w.__deckReady || !w.__seek) throw 0; }
     catch (err) {
+      dead = true; setPlaying(false);
       now.innerHTML = '<p class="sp-empty">The player cannot reach the deck. Open this page through a web server (see README), not by double-clicking the file.</p>';
       return;
     }
     setTimeout(function () {
-      deck = w; cur = w.__state(); navSeen = w.__nav ? w.__nav() : 0;
+      /* what the visitor chose while the deck was loading (Play, a page, a passage) stands */
+      var moved = cur || t;
+      deck = w; if (playing || cur || t) w.__seek(cur); else cur = w.__state(); navSeen = w.__nav ? w.__nav() : 0;
       /* a direct link to a page: index.html#scene-id opens on that page, paused at its start */
       var want = decodeURIComponent(location.hash.slice(1)), at = -1;
       T.forEach(function (s, i) { if (s.id === want) at = i; });
-      if (at >= 0) go(at); else renderState();
+      if (at >= 0 && !moved) go(at); else renderState();
     }, 600);
   }
   if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.__deckReady) attach();
